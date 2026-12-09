@@ -128,9 +128,19 @@ Labels: upload, support</pre>
     </section>
   </main>
 
+  <section class="agent-ready" id="agent-ready" aria-labelledby="agent-ready-heading">
+    <h2 id="agent-ready-heading">Agent-ready, on the open agentic web</h2>
+    <p class="section-lede">This site is a first-class participant, not just a page. An assistant can read its state, paste an issue, and build the note through the same three actions the buttons use.</p>
+    <ul class="agent-links">
+      <li><a href="agent-manifest.json">agent-manifest.json</a><span>What the agent is, the three actions it exposes, and the network it joins.</span></li>
+      <li><a href="handoff_digest.network.json">handoff_digest.network.json</a><span>The network file the runtime loads.</span></li>
+      <li><a href="bridge/action-bridge.html">action bridge</a><span>The page actions other agents can discover and call.</span></li>
+    </ul>
+  </section>
+
   <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
     <h2 id="assistant-heading">Ask Handoff Digest</h2>
-    <p>Ask it to read the issue on the page and build the handoff note for you.</p>
+    <p>Ask it to read the issue on the page and build the handoff note for you. The page works without it: the buttons above build the same note. The assistant needs a model key that you add yourself in the settings below, and nothing is sent anywhere until you do.</p>
     <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The note is built by this page, not by the model.</p>
     <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
     <div id="agent-app">
@@ -316,5 +326,9 @@ Labels: upload, support</pre>
       }
     }
   </script>
+  <footer class="site-footer">
+    <p>Handoff Digest — MIT licensed. <a href="https://github.com/maarefa-show/handoff-digest">Source</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/maarefa-show/handoff-digest/issues">Contact</a></p>
+    <p class="hint">Built with AI assistance. Owned by Mohamed Atef.</p>
+  </footer>
 </body>
 </html>

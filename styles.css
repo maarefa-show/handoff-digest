@@ -273,3 +273,23 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 }
 .lang-label { color: var(--muted); font-size: 0.9rem; margin-right: 2px; }
 .lang-switch { display: inline-flex; align-items: center; gap: 8px; border: 0; }
+
+.agent-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.agent-links li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.agent-links a { font-family: var(--mono); font-size: 0.92rem; color: var(--accent); font-weight: 600; }
+.agent-links span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+.site-footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 28px 56px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.site-footer a { color: var(--accent); }
+.site-footer p { margin: 4px 0; }
