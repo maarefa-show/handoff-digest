@@ -122,6 +122,24 @@
       exportButton.disabled = false;
       message.textContent = "النوتة جاهزة ومحفوظة في المتصفح. · Note built and saved in this browser.";
       renderHistory();
+
+    // Open on a real result: build the example note on first visit, labelled as sample data.
+    if (!App.page.getState().hasIssue) {
+      const loaded = App.page.setIssue(EXAMPLE);
+      if (loaded.ok) {
+        const result = App.page.formatDigest();
+        if (result.ok) {
+          card.classList.remove("empty");
+          const title = card.querySelector(".result-title");
+          if (title) title.textContent = "Example note · نوتة مثال (بيانات تجريبية)";
+          output.textContent = result.digest;
+          digestButton.disabled = false;
+          exportButton.disabled = false;
+          message.textContent = "دي نوتة مثال جاهزة من بيانات تجريبية. · This is a real note built from sample data. Press “Try an example” again or paste your own issue.";
+          renderHistory();
+        }
+      }
+    }
     }
 
     exampleButton.addEventListener("click", () => {
@@ -163,6 +181,24 @@
     });
 
     renderHistory();
+
+    // Open on a real result: build the example note on first visit, labelled as sample data.
+    if (!App.page.getState().hasIssue) {
+      const loaded = App.page.setIssue(EXAMPLE);
+      if (loaded.ok) {
+        const result = App.page.formatDigest();
+        if (result.ok) {
+          card.classList.remove("empty");
+          const title = card.querySelector(".result-title");
+          if (title) title.textContent = "Example note · نوتة مثال (بيانات تجريبية)";
+          output.textContent = result.digest;
+          digestButton.disabled = false;
+          exportButton.disabled = false;
+          message.textContent = "دي نوتة مثال جاهزة من بيانات تجريبية. · This is a real note built from sample data. Press “Try an example” again or paste your own issue.";
+          renderHistory();
+        }
+      }
+    }
   </script>
 </body>
 </html>
