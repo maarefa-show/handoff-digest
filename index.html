@@ -13,12 +13,11 @@
 <body>
   <header class="hero">
     <div class="hero-copy">
-      <p class="kicker">Paste a Jira issue export → get a handoff note</p>
+      <p class="kicker" data-i18n="kicker">Paste a Jira issue export → get a handoff note</p>
       <h1>Handoff Digest</h1>
-      <p class="lede">Paste a Jira issue export and get a handoff note: where it stands, what is still open, and the first thing the next person should do.</p>
-      <p class="lede-ar" dir="rtl" lang="ar">وبضغطة واحدة النوتة بتطلع بالعربي واتجاه من اليمين — نفس القواعد، من غير تركيب ولا أدمن ولا صلاحيات.</p>
+      <p class="lede" data-i18n="lede">Paste a Jira issue export and get a handoff note: where it stands, what is still open, and the first thing the next person should do.</p>
       <p class="angle">Handoff notes for Arabic-speaking teams — no install, no admin, no permissions.</p>
-      <p class="hint">Everything runs in this page. Nothing you paste is uploaded anywhere.</p>
+      <p class="hint" data-i18n="hint">Everything runs in this page. Nothing you paste is uploaded anywhere.</p>
     </div>
     <figure class="hero-shot">
       <img src="assets/note-preview.png" width="1884" height="868" alt="A handoff note built from the example Jira issue OPS-12, shown in Arabic RTL.">
@@ -43,14 +42,14 @@
         <span class="lang-note">Changes the interface and the note · بيغيّر الواجهة والنوتة</span>
       </div>
       <div class="actions">
-        <button id="example-button" type="button">جرّب مثال · Try an example</button>
-        <button id="digest-button" class="secondary" type="button" disabled>ابنِ النوتة · Build the note</button>
-        <button id="export-button" class="secondary" type="button" disabled>احفظ الملف · Save as file</button>
+        <button id="example-button" type="button" data-i18n="tryButton">Try an example</button>
+        <button id="digest-button" class="secondary" type="button" disabled data-i18n="buildButton">Build the note</button>
+        <button id="export-button" class="secondary" type="button" disabled data-i18n="saveButton">Save as file</button>
       </div>
       <p id="page-message" class="hint" role="status">اضغط «جرّب مثال» وتشوف النوتة فورًا من غير ما تلصق أي كود. · Press “Try an example” to see a note immediately, no code needed.</p>
 
       <div id="result-card" class="result-card empty">
-        <h2 class="result-title">النوتة هتظهر هنا · Your note appears here</h2>
+        <h2 class="result-title" data-i18n="emptyTitle">Your note appears here</h2>
         <pre id="digest-output" aria-live="polite"></pre>
       </div>
 
@@ -61,38 +60,35 @@
         <button id="paste-button" type="button">حطها على الصفحة · Put it on the page</button>
       </details>
 
-      <h2 class="history-heading">Notes saved in this browser · آخر النوتات</h2>
+      <h2 class="history-heading" data-i18n="historyHeading">Notes saved in this browser</h2>
       <ul id="history-list" class="history"></ul>
-      <p class="hint">The last five notes stay in this browser only. Clearing site data removes them.</p>
+      <p class="hint" data-i18n="historyHint">The last five notes stay in this browser only. Clearing site data removes them.</p>
     </section>
 
     <section class="why" id="why" aria-labelledby="why-heading">
-      <h2 id="why-heading">Why it is different</h2>
+      <h2 id="why-heading" data-i18n="whyHeading">Why it is different</h2>
       <ul class="why-list">
         <li>
-          <h3>Nothing leaves the page</h3>
-          <p>No server, no upload, no account. The note is assembled in your browser from the JSON you paste, so an internal issue never leaves the machine.</p>
-          <p class="why-ar" dir="rtl" lang="ar">مفيش سيرفر ولا رفع ولا حساب — الحساب كله في المتصفح.</p>
+          <h3 data-i18n="why1Title">Nothing leaves the page</h3>
+          <p data-i18n="why1Body">No server, no upload, no account. The note is assembled in your browser from the JSON you paste, so an internal issue never leaves the machine.</p>
         </li>
         <li>
-          <h3>Same input, same note</h3>
-          <p>Fixed rules over the fields in the export. No model writes it and nothing is guessed: a field the export does not have is marked “not recorded”.</p>
-          <p class="why-ar" dir="rtl" lang="ar">قواعد ثابتة، مفيش موديل ومفيش تخمين: الحقل الغايب بيتكتب «مش مسجل».</p>
+          <h3 data-i18n="why2Title">Same input, same note</h3>
+          <p data-i18n="why2Body">Fixed rules over the fields in the export. No model writes it and nothing is guessed: a field the export does not have is marked “not recorded”.</p>
         </li>
         <li>
-          <h3>Arabic RTL in one click</h3>
-          <p>The note is built in the language you pick: English by default, Arabic RTL with one click, same rules either way. One Jira export, nothing to install.</p>
-          <p class="why-ar" dir="rtl" lang="ar">النوتة بلغة واحدة تختارها: إنجليزي أو عربي RTL، بنفس القواعد.</p>
+          <h3 data-i18n="why3Title">Six languages, Arabic and Urdu RTL</h3>
+          <p data-i18n="why3Body">English by default; Arabic, French, Spanish, Turkish and Urdu with one click, same rules in every language. One Jira export, nothing to install.</p>
         </li>
       </ul>
     </section>
 
     <section class="example" id="example" aria-labelledby="example-heading">
-      <h2 id="example-heading">Before and after</h2>
-      <p class="section-lede">Left is the export you paste. Right is the note you get, word for word, from that export. Press «عربي» and the same note comes out in Arabic, RTL.</p>
+      <h2 id="example-heading" data-i18n="exampleHeading">Before and after</h2>
+      <p class="section-lede" data-i18n="exampleLede">Left is the export you paste. Right is the note you get, word for word, from that export, in the language you picked.</p>
       <div class="pair">
         <div class="pair-col">
-          <p class="pair-label">Paste: Jira issue export</p>
+          <p class="pair-label" data-i18n="pasteLabel">Paste: Jira issue export</p>
           <pre class="snippet">{
   &quot;key&quot;: &quot;OPS-12&quot;,
   &quot;fields&quot;: {
@@ -112,7 +108,7 @@
 }</pre>
         </div>
         <div class="pair-col">
-          <p class="pair-label">Get: handoff note</p>
+          <p class="pair-label" data-i18n="getLabel">Get: handoff note</p>
           <pre class="snippet note">Handoff: OPS-12 - Upload fails for large files
 Status: In Progress
 Assignee: Sara
@@ -149,6 +145,7 @@ Labels: upload, support</pre>
 
   <script type="module">
     import { App } from "./script.js";
+    import { UI, RTL_LANGS } from "./i18n.js";
 
     const EXAMPLE = JSON.stringify({
       key: "OPS-12",
@@ -179,6 +176,19 @@ Labels: upload, support</pre>
     const historyList = document.querySelector("#history-list");
     const langSelect = document.querySelector("#lang-select");
 
+    function applyUI() {
+      const lang = App.page.getState().lang;
+      const dict = UI[lang] || UI.en;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const heading = card.querySelector(".result-title");
+      if (heading && card.classList.contains("empty")) heading.textContent = dict.emptyTitle;
+    }
+
     function isArabic() {
       return App.page.getState().lang === "ar";
     }
@@ -188,10 +198,8 @@ Labels: upload, support</pre>
     }
 
     function noteTitle(kind) {
-      if (kind === "example") {
-        return isArabic() ? "نوتة مثال (بيانات تجريبية) · Example note" : "Example note · نوتة مثال (بيانات تجريبية)";
-      }
-      return isArabic() ? "نوتة التسليم · Handoff note" : "Handoff note · نوتة التسليم";
+      const dict = UI[App.page.getState().lang] || UI.en;
+      return dict.noteTitle;
     }
 
     function syncLangButtons() {
@@ -281,6 +289,7 @@ Labels: upload, support</pre>
       const lang = langSelect.value;
       const result = App.page.setLang(lang);
       syncLangButtons();
+      applyUI();
       if (result.digest) {
         output.textContent = result.digest;
         output.setAttribute("dir", isRtl() ? "rtl" : "ltr");
@@ -289,6 +298,7 @@ Labels: upload, support</pre>
     });
 
     syncLangButtons();
+    applyUI();
     renderHistory();
 
     // Open on a real result: build the example note on first visit, labelled as sample data.
