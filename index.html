@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Handoff Digest — Jira issue to handoff note</title>
+  <meta name="description" content="Paste a Jira issue export and get a handoff note: where it stands, what is still open, and the first thing the next person should do. Runs in your browser.">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assistant.css">
   <script type="module" src="script.js"></script>
@@ -11,14 +12,20 @@
 </head>
 <body>
   <header class="hero">
-    <p class="kicker" dir="rtl" lang="ar">الصق بيانات مهمة Jira ← تطلع نوتة تسليم</p>
-    <h1>Handoff Digest</h1>
-    <p class="lede">Paste a Jira issue export. You get a handoff note: where it stands, what is still open, and the first thing the next person should do.</p>
-    <p class="hint">Everything runs in this page. Nothing you paste is uploaded anywhere.</p>
+    <div class="hero-copy">
+      <p class="kicker" dir="rtl" lang="ar">الصق بيانات مهمة Jira ← تطلع نوتة تسليم</p>
+      <h1>Handoff Digest</h1>
+      <p class="lede">Paste a Jira issue export. You get a handoff note: where it stands, what is still open, and the first thing the next person should do.</p>
+      <p class="hint">Everything runs in this page. Nothing you paste is uploaded anywhere.</p>
+    </div>
+    <figure class="hero-shot">
+      <img src="assets/note-preview.png" width="1513" height="759" alt="A handoff note built from the example Jira issue OPS-12, showing status, assignee, open comments and the next step.">
+      <figcaption>A real note from the example issue below. Built in the browser, no sign-in.</figcaption>
+    </figure>
   </header>
 
   <main>
-    <section class="panel">
+    <section class="panel" id="try">
       <div class="actions">
         <button id="example-button" type="button">جرّب مثال · Try an example</button>
         <button id="digest-button" class="secondary" type="button" disabled>ابنِ النوتة · Build the note</button>
@@ -34,13 +41,75 @@
       <details class="own-data">
         <summary>أو الصق بيانات مهمتك · Or paste your own issue export</summary>
         <label for="issue-input">Jira issue export (JSON)</label>
-        <textarea id="issue-input" spellcheck="false" placeholder='{"key":"OPS-12","fields":{"summary":"Upload fails for large files","status":{"name":"In Progress"},"assignee":{"displayName":"Sara"},"priority":{"name":"High"},"updated":"2026-12-09","labels":["upload"],"comment":{"comments":[{"author":{"displayName":"Omar"},"body":"Reproduced on staging"}]}}}'></textarea>
+        <textarea id="issue-input" spellcheck="false" placeholder='{"key":"OPS-12","fields":{"summary":"Upload fails for large files","status":{"name":"In Progress"},"assignee":{"displayName":"Sara"},"priority":{"name":"High"},"updated":"2026-12-09","labels":["upload"],"comment":{"comments":[{"author":{"displayName":"Omar"},"body":"Reproduced on staging"}]}}}}'></textarea>
         <button id="paste-button" type="button">حطها على الصفحة · Put it on the page</button>
       </details>
 
       <h2 class="history-heading">Notes saved in this browser · آخر النوتات</h2>
       <ul id="history-list" class="history"></ul>
       <p class="hint">The last five notes stay in this browser only. Clearing site data removes them.</p>
+    </section>
+
+    <section class="why" id="why" aria-labelledby="why-heading">
+      <h2 id="why-heading">Why it is different</h2>
+      <ul class="why-list">
+        <li>
+          <h3>Nothing leaves the page</h3>
+          <p>No server, no upload, no account. The note is assembled in your browser from the JSON you paste, so an internal issue never goes anywhere.</p>
+        </li>
+        <li>
+          <h3>Same input, same note</h3>
+          <p>The note comes from fixed rules over the fields in the export. No model writes it and nothing is guessed: a field the export does not have is left out, not invented.</p>
+        </li>
+        <li>
+          <h3>Works on what you already have</h3>
+          <p>One issue export, copied from Jira. No admin install, no Forge app to deploy, no API token before you can try it.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="example" id="example" aria-labelledby="example-heading">
+      <h2 id="example-heading">Before and after</h2>
+      <p class="section-lede">Left is the export you paste. Right is the note you get, word for word, from that export.</p>
+      <div class="pair">
+        <div class="pair-col">
+          <p class="pair-label">Paste: Jira issue export</p>
+          <pre class="snippet">{
+  &quot;key&quot;: &quot;OPS-12&quot;,
+  &quot;fields&quot;: {
+    &quot;summary&quot;: &quot;Upload fails for large files&quot;,
+    &quot;status&quot;: { &quot;name&quot;: &quot;In Progress&quot; },
+    &quot;assignee&quot;: { &quot;displayName&quot;: &quot;Sara&quot; },
+    &quot;priority&quot;: { &quot;name&quot;: &quot;High&quot; },
+    &quot;updated&quot;: &quot;2026-12-09&quot;,
+    &quot;labels&quot;: [&quot;upload&quot;, &quot;support&quot;],
+    &quot;comment&quot;: { &quot;comments&quot;: [
+      { &quot;author&quot;: { &quot;displayName&quot;: &quot;Omar&quot; },
+        &quot;body&quot;: &quot;Reproduced on staging with a 2 GB file.&quot; },
+      { &quot;author&quot;: { &quot;displayName&quot;: &quot;Sara&quot; },
+        &quot;body&quot;: &quot;Resolved the timeout, needs review.&quot; }
+    ] }
+  }
+}</pre>
+        </div>
+        <div class="pair-col">
+          <p class="pair-label">Get: handoff note</p>
+          <pre class="snippet note">Handoff: OPS-12 - Upload fails for large files
+Status: In Progress
+Assignee: Sara
+Priority: High
+Last updated: 2026-12-09
+Comments: 2 total, 1 still open
+
+What is still open:
+- Omar: Reproduced on staging with a 2 GB file.
+
+First thing the next person should do:
+- Read the open comment from Omar and answer it.
+
+Labels: upload, support</pre>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -108,38 +177,24 @@
       });
     }
 
+    function paint(title, note, noteMessage) {
+      card.classList.remove("empty");
+      const heading = card.querySelector(".result-title");
+      if (heading) heading.textContent = title;
+      output.textContent = note;
+      digestButton.disabled = false;
+      exportButton.disabled = false;
+      message.textContent = noteMessage;
+      renderHistory();
+    }
+
     function showDigest() {
       const result = App.page.formatDigest();
       if (!result.ok) {
         message.textContent = result.reason;
         return;
       }
-      card.classList.remove("empty");
-      const title = card.querySelector(".result-title");
-      if (title) title.textContent = "Handoff note · نوتة التسليم";
-      output.textContent = result.digest;
-      digestButton.disabled = false;
-      exportButton.disabled = false;
-      message.textContent = "النوتة جاهزة ومحفوظة في المتصفح. · Note built and saved in this browser.";
-      renderHistory();
-
-    // Open on a real result: build the example note on first visit, labelled as sample data.
-    if (!App.page.getState().hasIssue) {
-      const loaded = App.page.setIssue(EXAMPLE);
-      if (loaded.ok) {
-        const result = App.page.formatDigest();
-        if (result.ok) {
-          card.classList.remove("empty");
-          const title = card.querySelector(".result-title");
-          if (title) title.textContent = "Example note · نوتة مثال (بيانات تجريبية)";
-          output.textContent = result.digest;
-          digestButton.disabled = false;
-          exportButton.disabled = false;
-          message.textContent = "دي نوتة مثال جاهزة من بيانات تجريبية. · This is a real note built from sample data. Press “Try an example” again or paste your own issue.";
-          renderHistory();
-        }
-      }
-    }
+      paint("Handoff note · نوتة التسليم", result.digest, "النوتة جاهزة ومحفوظة في المتصفح. · Note built and saved in this browser.");
     }
 
     exampleButton.addEventListener("click", () => {
@@ -188,14 +243,11 @@
       if (loaded.ok) {
         const result = App.page.formatDigest();
         if (result.ok) {
-          card.classList.remove("empty");
-          const title = card.querySelector(".result-title");
-          if (title) title.textContent = "Example note · نوتة مثال (بيانات تجريبية)";
-          output.textContent = result.digest;
-          digestButton.disabled = false;
-          exportButton.disabled = false;
-          message.textContent = "دي نوتة مثال جاهزة من بيانات تجريبية. · This is a real note built from sample data. Press “Try an example” again or paste your own issue.";
-          renderHistory();
+          paint(
+            "Example note · نوتة مثال (بيانات تجريبية)",
+            result.digest,
+            "دي نوتة مثال جاهزة من بيانات تجريبية. · This is a real note built from sample data. Press “Try an example” again or paste your own issue.",
+          );
         }
       }
     }
