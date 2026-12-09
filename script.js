@@ -11,9 +11,9 @@ export class App {
     this.lang = loadLang();
   }
 
-  /** The note language. Arabic is the default; English is the second option. */
+  /** The note language. English is the default; Arabic is one click away. */
   setLang(lang) {
-    this.lang = lang === "en" ? "en" : "ar";
+    this.lang = lang === "ar" ? "ar" : "en";
     saveLang(this.lang);
     if (this.issue) this.digest = buildDigest(this.issue, this.lang);
     return { ok: true, lang: this.lang, digest: this.digest };
@@ -82,9 +82,9 @@ const LANG_KEY = "handoff-digest-lang-v1";
 function loadLang() {
   try {
     const raw = typeof localStorage === "undefined" ? null : localStorage.getItem(LANG_KEY);
-    return raw === "en" ? "en" : "ar";
+    return raw === "ar" ? "ar" : "en";
   } catch {
-    return "ar";
+    return "en";
   }
 }
 

@@ -13,16 +13,16 @@
 <body>
   <header class="hero">
     <div class="hero-copy">
-      <p class="kicker" dir="rtl" lang="ar">الصق بيانات مهمة Jira ← تطلع نوتة تسليم بالعربي</p>
+      <p class="kicker">Paste a Jira issue export → get a handoff note</p>
       <h1>Handoff Digest</h1>
-      <p class="lede" dir="rtl" lang="ar">الصق تصدير مهمة Jira، وتطلع نوتة تسليم بالعربي: المهمة واقفة فين، إيه اللي لسه مفتوح، وأول حاجة يعملها اللي هيستلم.</p>
-      <p class="lede-en">Paste a Jira issue export and get a handoff note in Arabic, or in English with one click: where it stands, what is still open, and the first thing the next person should do.</p>
+      <p class="lede">Paste a Jira issue export and get a handoff note: where it stands, what is still open, and the first thing the next person should do.</p>
+      <p class="lede-ar" dir="rtl" lang="ar">وبضغطة واحدة النوتة بتطلع بالعربي واتجاه من اليمين — نفس القواعد، من غير تركيب ولا أدمن ولا صلاحيات.</p>
       <p class="angle">Handoff notes for Arabic-speaking teams — no install, no admin, no permissions.</p>
-      <p class="hint" dir="rtl" lang="ar">كل حاجة بتحصل جوّه الصفحة. مفيش أي بيانات بتترفع لأي مكان.</p>
+      <p class="hint">Everything runs in this page. Nothing you paste is uploaded anywhere.</p>
     </div>
     <figure class="hero-shot">
-      <img src="assets/note-preview.png" width="1884" height="868" alt="A handoff note built from the example Jira issue OPS-12, showing status, assignee, open comments and the next step.">
-      <figcaption>A real note from the example issue below. Built in the browser, no sign-in.</figcaption>
+      <img src="assets/note-preview.png" width="1884" height="868" alt="A handoff note built from the example Jira issue OPS-12, shown in Arabic RTL.">
+      <figcaption>The same note in Arabic, one click from the English version. Built in the browser, no sign-in.</figcaption>
     </figure>
   </header>
 
@@ -30,8 +30,8 @@
     <section class="panel" id="try">
       <div class="panel-head">
         <div class="lang-switch" role="group" aria-label="Note language">
-          <button id="lang-ar" class="lang" type="button" aria-pressed="true">عربي</button>
-          <button id="lang-en" class="lang" type="button" aria-pressed="false">English</button>
+          <button id="lang-en" class="lang active" type="button" aria-pressed="true">English</button>
+          <button id="lang-ar" class="lang" type="button" aria-pressed="false">عربي</button>
         </div>
         <span class="lang-note">لغة النوتة · Note language</span>
       </div>
@@ -63,48 +63,29 @@
       <h2 id="why-heading">Why it is different</h2>
       <ul class="why-list">
         <li>
-          <h3 dir="rtl" lang="ar">مفيش حاجة بتطلع من الصفحة</h3>
-          <p dir="rtl" lang="ar">مفيش سيرفر ولا رفع ولا حساب. النوتة بتتبني في المتصفح من التصدير اللي بتلصقه، فمهمة داخلية ما بتسيبش جهازك.</p>
-          <p class="why-en">No server, no upload, no account.</p>
-        </li>
-        <li>
-          <h3 dir="rtl" lang="ar">نفس المدخل، نفس النوتة</h3>
-          <p dir="rtl" lang="ar">النوتة بتتبني بقواعد ثابتة من الحقول الموجودة. مفيش موديل بيكتبها، ومفيش تخمين: الحقل اللي مش موجود بيتكتب «مش مسجل».</p>
-          <p class="why-en">Fixed rules, no model, no guessing.</p>
-        </li>
-        <li>
-          <h3 dir="rtl" lang="ar">عربي واتجاه RTL من الأساس</h3>
-          <p dir="rtl" lang="ar">النوتة بتطلع بالعربي واتجاه من اليمين، وفي زرار للإنجليزي. مش محتاج تركيب ولا أدمن ولا صلاحيات، بس تصدير Jira اللي معاك.</p>
-          <p class="why-en">Arabic RTL by default. One export, nothing to install.</p>
-        </li>
-      </ul>
-      <p class="hint">The last five notes stay in this browser only. Clearing site data removes them.</p>
-    </section>
-
-    <section class="why" id="why" aria-labelledby="why-heading">
-      <h2 id="why-heading">Why it is different</h2>
-      <ul class="why-list">
-        <li>
           <h3>Nothing leaves the page</h3>
-          <p>No server, no upload, no account. The note is assembled in your browser from the JSON you paste, so an internal issue never goes anywhere.</p>
+          <p>No server, no upload, no account. The note is assembled in your browser from the JSON you paste, so an internal issue never leaves the machine.</p>
+          <p class="why-ar" dir="rtl" lang="ar">مفيش سيرفر ولا رفع ولا حساب — الحساب كله في المتصفح.</p>
         </li>
         <li>
           <h3>Same input, same note</h3>
-          <p>The note comes from fixed rules over the fields in the export. No model writes it and nothing is guessed: a field the export does not have is left out, not invented.</p>
+          <p>Fixed rules over the fields in the export. No model writes it and nothing is guessed: a field the export does not have is marked “not recorded”.</p>
+          <p class="why-ar" dir="rtl" lang="ar">قواعد ثابتة، مفيش موديل ومفيش تخمين: الحقل الغايب بيتكتب «مش مسجل».</p>
         </li>
         <li>
-          <h3>Works on what you already have</h3>
-          <p>One issue export, copied from Jira. No admin install, no Forge app to deploy, no API token before you can try it.</p>
+          <h3>Arabic RTL in one click</h3>
+          <p>The note is built in the language you pick: English by default, Arabic RTL with one click, same rules either way. One Jira export, nothing to install.</p>
+          <p class="why-ar" dir="rtl" lang="ar">النوتة بلغة واحدة تختارها: إنجليزي أو عربي RTL، بنفس القواعد.</p>
         </li>
       </ul>
     </section>
 
     <section class="example" id="example" aria-labelledby="example-heading">
       <h2 id="example-heading">Before and after</h2>
-      <p class="section-lede">Left is the export you paste. Right is the note you get, word for word, from that export.</p>
+      <p class="section-lede">Left is the export you paste. Right is the note you get, word for word, from that export. Press «عربي» and the same note comes out in Arabic, RTL.</p>
       <div class="pair">
         <div class="pair-col">
-          <p class="pair-label">اللي بتلصقه · Paste: Jira issue export</p>
+          <p class="pair-label">Paste: Jira issue export</p>
           <pre class="snippet">{
   &quot;key&quot;: &quot;OPS-12&quot;,
   &quot;fields&quot;: {
@@ -124,21 +105,21 @@
 }</pre>
         </div>
         <div class="pair-col">
-          <p class="pair-label">اللي بتاخده · Get: handoff note</p>
-          <pre class="snippet note" dir="rtl">تسليم: OPS-12 - Upload fails for large files
-الحالة: In Progress
-المسؤول: Sara
-الأولوية: High
-آخر تحديث: 2026-12-09
-التعليقات: 2 إجمالًا، 1 لسه مفتوح
+          <p class="pair-label">Get: handoff note</p>
+          <pre class="snippet note">Handoff: OPS-12 - Upload fails for large files
+Status: In Progress
+Assignee: Sara
+Priority: High
+Last updated: 2026-12-09
+Comments: 2 total, 1 still open
 
-اللي لسه مفتوح:
+What is still open:
 - Omar: Reproduced on staging with a 2 GB file.
 
-أول حاجة يعملها اللي هيستلم المهمة:
-- اقرأ تعليق Omar اللي لسه مفتوح ورد عليه.
+First thing the next person should do:
+- Read the open comment from Omar and answer it.
 
-اللابلز: upload, support</pre>
+Labels: upload, support</pre>
         </div>
       </div>
     </section>

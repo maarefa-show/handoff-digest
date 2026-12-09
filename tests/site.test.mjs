@@ -43,9 +43,10 @@ test("a valid export fills the page and the digest names the open comment", () =
   assert.doesNotMatch(digest.digest, /Sara: Resolved the timeout/);
 });
 
-test("Arabic is the default note language and it says مش مسجل instead of inventing a field", () => {
+test("English is the default, Arabic one click away, and مش مسجل instead of inventing a field", () => {
   const app = new App();
-  assert.equal(app.getState().lang, "ar");
+  assert.equal(app.getState().lang, "en");
+  app.setLang("ar");
   app.setIssue(JSON.stringify({ key: "OPS-31", fields: { summary: "Checkout page 500s on retry" } }));
   const digest = app.formatDigest();
   assert.equal(digest.ok, true);
