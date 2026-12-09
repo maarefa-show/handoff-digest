@@ -258,8 +258,8 @@ Labels: upload, support</pre>
       renderHistory();
     }
 
-    function showDigest() {
-      const typed = input.value.trim();
+    function showDigest(fromBox) {
+      const typed = fromBox ? input.value.trim() : "";
       if (typed) {
         const loaded = App.page.setIssue(typed);
         if (!loaded.ok) {
@@ -293,7 +293,7 @@ Labels: upload, support</pre>
       showDigest();
     });
 
-    digestButton.addEventListener("click", showDigest);
+    digestButton.addEventListener("click", () => showDigest(true));
 
     exportButton.addEventListener("click", () => {
       const state = App.page.getState();
@@ -338,7 +338,7 @@ Labels: upload, support</pre>
           paint(
             noteTitle("example"),
             result.digest,
-            "دي نوتة مثال جاهزة من بيانات تجريبية. · This is a real note built from sample data. Press “Try an example” again or paste your own issue.",
+            dict().startupNote,
           );
         }
       }
