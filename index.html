@@ -29,11 +29,18 @@
   <main>
     <section class="panel" id="try">
       <div class="panel-head">
-        <div class="lang-switch" role="group" aria-label="Note language">
-          <button id="lang-en" class="lang active" type="button" aria-pressed="true">English</button>
-          <button id="lang-ar" class="lang" type="button" aria-pressed="false">عربي</button>
+        <div class="lang-switch">
+          <label class="lang-label" for="lang-select">Language</label>
+          <select id="lang-select">
+            <option value="en" selected>English</option>
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="tr">Türkçe</option>
+            <option value="ur">اردو</option>
+          </select>
         </div>
-        <span class="lang-note">لغة النوتة · Note language</span>
+        <span class="lang-note">Changes the interface and the note · بيغيّر الواجهة والنوتة</span>
       </div>
       <div class="actions">
         <button id="example-button" type="button">جرّب مثال · Try an example</button>
@@ -170,11 +177,14 @@ Labels: upload, support</pre>
     const output = document.querySelector("#digest-output");
     const card = document.querySelector("#result-card");
     const historyList = document.querySelector("#history-list");
-    const langAr = document.querySelector("#lang-ar");
-    const langEn = document.querySelector("#lang-en");
+    const langSelect = document.querySelector("#lang-select");
 
     function isArabic() {
       return App.page.getState().lang === "ar";
+    }
+
+    function isRtl() {
+      return ["ar", "ur"].includes(App.page.getState().lang);
     }
 
     function noteTitle(kind) {
@@ -185,11 +195,7 @@ Labels: upload, support</pre>
     }
 
     function syncLangButtons() {
-      const ar = isArabic();
-      langAr.setAttribute("aria-pressed", String(ar));
-      langEn.setAttribute("aria-pressed", String(!ar));
-      langAr.classList.toggle("active", ar);
-      langEn.classList.toggle("active", !ar);
+      langSelect.value = App.page.getState().lang;
     }
 
     function renderHistory() {
@@ -215,8 +221,8 @@ Labels: upload, support</pre>
       const heading = card.querySelector(".result-title");
       if (heading) heading.textContent = title;
       output.textContent = note;
-      output.setAttribute("dir", isArabic() ? "rtl" : "ltr");
-      output.style.textAlign = isArabic() ? "right" : "left";
+      output.setAttribute("dir", isRtl() ? "rtl" : "ltr");
+      output.style.textAlign = isRtl() ? "right" : "left";
       syncLangButtons();
       digestButton.disabled = false;
       exportButton.disabled = false;
@@ -271,18 +277,15 @@ Labels: upload, support</pre>
       message.textContent = "اتحفظت كملف نصي. · Saved the note as a text file.";
     });
 
-    [langAr, langEn].forEach((button) => {
-      button.addEventListener("click", () => {
-        const lang = button === langAr ? "ar" : "en";
-        const result = App.page.setLang(lang);
-        syncLangButtons();
-        if (result.digest) {
-          output.textContent = result.digest;
-          output.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-          output.style.textAlign = lang === "ar" ? "right" : "left";
-          message.textContent = lang === "ar" ? "النوتة بالعربي. · The note is in Arabic." : "The note is in English. · النوتة بالإنجليزي.";
-        }
-      });
+    langSelect.addEventListener("change", () => {
+      const lang = langSelect.value;
+      const result = App.page.setLang(lang);
+      syncLangButtons();
+      if (result.digest) {
+        output.textContent = result.digest;
+        output.setAttribute("dir", isRtl() ? "rtl" : "ltr");
+        output.style.textAlign = isRtl() ? "right" : "left";
+      }
     });
 
     syncLangButtons();

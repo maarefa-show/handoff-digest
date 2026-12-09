@@ -1,3 +1,5 @@
+import { WORDS, LANGS, RTL_LANGS } from "./i18n.js";
+
 // Page script: the site's own operations live here, so the page and the assistant share them.
 // Everything is local: the digest is computed in the browser from what the visitor pastes.
 
@@ -13,7 +15,7 @@ export class App {
 
   /** The note language. English is the default; Arabic is one click away. */
   setLang(lang) {
-    this.lang = lang === "ar" ? "ar" : "en";
+    this.lang = LANGS.includes(lang) ? lang : "en";
     saveLang(this.lang);
     if (this.issue) this.digest = buildDigest(this.issue, this.lang);
     return { ok: true, lang: this.lang, digest: this.digest };
@@ -82,7 +84,7 @@ const LANG_KEY = "handoff-digest-lang-v1";
 function loadLang() {
   try {
     const raw = typeof localStorage === "undefined" ? null : localStorage.getItem(LANG_KEY);
-    return raw === "ar" ? "ar" : "en";
+    return LANGS.includes(raw) ? raw : "en";
   } catch {
     return "en";
   }
@@ -129,47 +131,7 @@ function valueOf(field) {
 }
 
 const NOT_RECORDED = "not recorded";
-
-const WORDS = {
-  en: {
-    notRecorded: "not recorded",
-    someone: "someone",
-    noText: "no text",
-    handoff: "Handoff:",
-    status: "Status:",
-    assignee: "Assignee:",
-    priority: "Priority:",
-    updated: "Last updated:",
-    comments: (total, open) => `Comments: ${total} total, ${open} still open`,
-    openHeading: "What is still open:",
-    openNone: "- Nothing in the comments is still open. Check the description before closing.",
-    openMore: (n) => `- and ${n} more comments`,
-    nextHeading: "First thing the next person should do:",
-    nextNoStatus: "- The export has no status, so ask the reporter where this stands.",
-    nextOpen: (who) => `- Read the open comment from ${who} and answer it.`,
-    nextPlain: "- Re-read the description against the summary, then move it forward.",
-    labels: "Labels:",
-  },
-  ar: {
-    notRecorded: "مش مسجل",
-    someone: "حد",
-    noText: "من غير نص",
-    handoff: "تسليم:",
-    status: "الحالة:",
-    assignee: "المسؤول:",
-    priority: "الأولوية:",
-    updated: "آخر تحديث:",
-    comments: (total, open) => `التعليقات: ${total} إجمالًا، ${open} لسه مفتوح`,
-    openHeading: "اللي لسه مفتوح:",
-    openNone: "- مفيش تعليق لسه مفتوح. راجع الوصف قبل ما تقفل المهمة.",
-    openMore: (n) => `- و${n} تعليقات كمان`,
-    nextHeading: "أول حاجة يعملها اللي هيستلم المهمة:",
-    nextNoStatus: "- التصدير مش فيه حالة، فاسأل اللي بلّغ عن المشكلة هي واقفة فين.",
-    nextOpen: (who) => `- اقرأ تعليق ${who} اللي لسه مفتوح ورد عليه.`,
-    nextPlain: "- راجع الوصف على السُمري، وبعدين حرّك المهمة للخطوة اللي بعدها.",
-    labels: "اللابلز:",
-  },
-};
+export { LANGS, RTL_LANGS };
 
 function say(value, words) {
   return value === NOT_RECORDED ? words.notRecorded : value;
@@ -177,7 +139,7 @@ function say(value, words) {
 
 /** Turn one issue into the handoff text. Pure: same input, same output. */
 export function buildDigest(issue, lang = "en") {
-  const words = WORDS[lang === "ar" ? "ar" : "en"];
+  const words = WORDS[lang] || WORDS.en;
   const lines = [];
   lines.push(`${words.handoff} ${issue.key} - ${issue.summary}`);
   lines.push(`${words.status} ${say(issue.status, words)}`);
