@@ -3,26 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Handoff Digest</title>
+  <title>Handoff Digest — Jira issue to handoff note</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assistant.css">
   <script type="module" src="script.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <header>
+  <header class="hero">
+    <p class="kicker" dir="rtl" lang="ar">الصق بيانات مهمة Jira ← تطلع نوتة تسليم</p>
     <h1>Handoff Digest</h1>
-    <p class="lede">Paste a Jira issue export and get a handoff note: where it stands, what is still open, and the first thing the next person should do.</p>
-    <p class="hint">Everything runs in this page. Nothing you paste is uploaded anywhere; the digest is computed by the page itself.</p>
+    <p class="lede">Paste a Jira issue export. You get a handoff note: where it stands, what is still open, and the first thing the next person should do.</p>
+    <p class="hint">Everything runs in this page. Nothing you paste is uploaded anywhere.</p>
   </header>
 
   <main>
-    <label for="issue-input">Jira issue export (JSON)</label>
-    <textarea id="issue-input" spellcheck="false" placeholder='{"key":"OPS-12","fields":{"summary":"Upload fails for large files","status":{"name":"In Progress"},"assignee":{"displayName":"Sara"},"priority":{"name":"High"},"updated":"2026-12-09","labels":["upload"],"comment":{"comments":[{"author":{"displayName":"Omar"},"body":"Reproduced on staging"}]}}}'></textarea>
-    <button id="paste-button" type="button">Put it on the page</button>
-    <button id="digest-button" class="secondary" type="button" disabled>Build the handoff note</button>
-    <p id="page-message" class="hint" role="status"></p>
-    <pre id="digest-output" aria-live="polite"></pre>
+    <section class="panel">
+      <div class="actions">
+        <button id="example-button" type="button">جرّب مثال · Try an example</button>
+        <button id="digest-button" class="secondary" type="button" disabled>ابنِ النوتة · Build the note</button>
+        <button id="export-button" class="secondary" type="button" disabled>احفظ الملف · Save as file</button>
+      </div>
+      <p id="page-message" class="hint" role="status">اضغط «جرّب مثال» وتشوف النوتة فورًا من غير ما تلصق أي كود. · Press “Try an example” to see a note immediately, no code needed.</p>
+
+      <div id="result-card" class="result-card empty">
+        <h2 class="result-title">النوتة هتظهر هنا · Your note appears here</h2>
+        <pre id="digest-output" aria-live="polite"></pre>
+      </div>
+
+      <details class="own-data">
+        <summary>أو الصق بيانات مهمتك · Or paste your own issue export</summary>
+        <label for="issue-input">Jira issue export (JSON)</label>
+        <textarea id="issue-input" spellcheck="false" placeholder='{"key":"OPS-12","fields":{"summary":"Upload fails for large files","status":{"name":"In Progress"},"assignee":{"displayName":"Sara"},"priority":{"name":"High"},"updated":"2026-12-09","labels":["upload"],"comment":{"comments":[{"author":{"displayName":"Omar"},"body":"Reproduced on staging"}]}}}'></textarea>
+        <button id="paste-button" type="button">حطها على الصفحة · Put it on the page</button>
+      </details>
+
+      <h2 class="history-heading">Notes saved in this browser · آخر النوتات</h2>
+      <ul id="history-list" class="history"></ul>
+      <p class="hint">The last five notes stay in this browser only. Clearing site data removes them.</p>
+    </section>
   </main>
 
   <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
@@ -42,32 +61,106 @@
 
   <script type="module">
     import { App } from "./script.js";
+
+    const EXAMPLE = JSON.stringify({
+      key: "OPS-12",
+      fields: {
+        summary: "Upload fails for large files",
+        status: { name: "In Progress" },
+        assignee: { displayName: "Sara" },
+        priority: { name: "High" },
+        updated: "2026-12-09",
+        labels: ["upload", "support"],
+        comment: {
+          comments: [
+            { author: { displayName: "Omar" }, body: "Reproduced on staging with a 2 GB file." },
+            { author: { displayName: "Sara" }, body: "Resolved the timeout, needs review." },
+          ],
+        },
+      },
+    }, null, 2);
+
     const input = document.querySelector("#issue-input");
+    const exampleButton = document.querySelector("#example-button");
     const pasteButton = document.querySelector("#paste-button");
     const digestButton = document.querySelector("#digest-button");
+    const exportButton = document.querySelector("#export-button");
     const message = document.querySelector("#page-message");
     const output = document.querySelector("#digest-output");
+    const card = document.querySelector("#result-card");
+    const historyList = document.querySelector("#history-list");
 
-    pasteButton.addEventListener("click", () => {
-      const result = App.page.setIssue(input.value);
-      if (!result.ok) {
-        message.textContent = result.reason;
+    function renderHistory() {
+      const items = App.page.getState().recentDigests;
+      historyList.textContent = "";
+      if (!items.length) {
+        const li = document.createElement("li");
+        li.className = "hint";
+        li.textContent = "No notes saved yet.";
+        historyList.append(li);
         return;
       }
-      message.textContent = "Issue on the page. Build the handoff note when you are ready.";
-      digestButton.disabled = false;
-      output.textContent = "";
-    });
+      items.forEach((entry) => {
+        const li = document.createElement("li");
+        li.textContent = `${entry.key} — ${entry.summary}`;
+        li.title = `Saved ${entry.savedAt}`;
+        historyList.append(li);
+      });
+    }
 
-    digestButton.addEventListener("click", () => {
+    function showDigest() {
       const result = App.page.formatDigest();
       if (!result.ok) {
         message.textContent = result.reason;
         return;
       }
-      message.textContent = "Handoff note built.";
+      card.classList.remove("empty");
       output.textContent = result.digest;
+      digestButton.disabled = false;
+      exportButton.disabled = false;
+      message.textContent = "النوتة جاهزة ومحفوظة في المتصفح. · Note built and saved in this browser.";
+      renderHistory();
+    }
+
+    exampleButton.addEventListener("click", () => {
+      const loaded = App.page.setIssue(EXAMPLE);
+      if (!loaded.ok) {
+        message.textContent = loaded.reason;
+        return;
+      }
+      showDigest();
     });
+
+    pasteButton.addEventListener("click", () => {
+      const loaded = App.page.setIssue(input.value);
+      if (!loaded.ok) {
+        message.textContent = loaded.reason;
+        return;
+      }
+      showDigest();
+    });
+
+    digestButton.addEventListener("click", showDigest);
+
+    exportButton.addEventListener("click", () => {
+      const state = App.page.getState();
+      if (!state.digest) {
+        message.textContent = "Build the note first, then save it.";
+        return;
+      }
+      const blob = new Blob([state.digest], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `handoff-${String((state.issue && state.issue.key) || "issue").replace(/[^A-Za-z0-9_-]+/g, "-")}.txt`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      message.textContent = "اتحفظت كملف نصي. · Saved the note as a text file.";
+    });
+
+    renderHistory();
   </script>
 </body>
 </html>
