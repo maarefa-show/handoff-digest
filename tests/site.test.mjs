@@ -32,6 +32,7 @@ test("the page refuses empty, invalid and summary-less input without changing st
 
 test("a valid export fills the page and the digest names the open comment", () => {
   const app = new App();
+  app.setLang("en");
   const result = app.setIssue(sample);
   assert.equal(result.ok, true);
   const digest = app.formatDigest();
@@ -40,6 +41,18 @@ test("a valid export fills the page and the digest names the open comment", () =
   assert.match(digest.digest, /Comments: 2 total, 1 still open/);
   assert.match(digest.digest, /Omar: Reproduced on staging/);
   assert.doesNotMatch(digest.digest, /Sara: Resolved the timeout/);
+});
+
+test("Arabic is the default note language and it says مش مسجل instead of inventing a field", () => {
+  const app = new App();
+  assert.equal(app.getState().lang, "ar");
+  app.setIssue(JSON.stringify({ key: "OPS-31", fields: { summary: "Checkout page 500s on retry" } }));
+  const digest = app.formatDigest();
+  assert.equal(digest.ok, true);
+  assert.match(digest.digest, /تسليم: OPS-31/);
+  assert.match(digest.digest, /الحالة: مش مسجل/);
+  app.setLang("en");
+  assert.match(app.getState().digest, /Status: not recorded/);
 });
 
 test("missing fields are reported as not recorded, never invented", () => {

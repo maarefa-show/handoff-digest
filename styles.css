@@ -61,6 +61,23 @@ h1 {
   max-width: 44em;
 }
 .hint { color: var(--muted); font-size: 0.95rem; margin: 14px 0 0; }
+.lede-en { font-size: 1.02rem; margin: 0 0 14px; color: var(--muted); max-width: 46em; }
+.angle {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 10px 16px;
+  background: #0d6b62;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.panel-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.lang-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+.lang-switch .lang { background: #fff; color: var(--ink); border: 0; border-radius: 0; padding: 8px 18px; font-size: 0.95rem; font-weight: 600; }
+.lang-switch .lang.active { background: var(--accent); color: #fff; }
+.lang-note { color: var(--muted); font-size: 0.9rem; }
+.why-en { margin: 10px 0 0; color: var(--muted); font-size: 0.86rem; }
 
 .hero-shot {
   margin: 32px auto 0;
@@ -223,6 +240,7 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 }
 .snippet { font-size: 0.82rem; line-height: 1.62; }
 .snippet.note { font-size: 0.9rem; }
+.snippet[dir="rtl"] { text-align: right; }
 
 /* ---------- assistant ---------- */
 .assistant {

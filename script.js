@@ -8,6 +8,15 @@ export class App {
     this.issue = null;
     this.digest = null;
     this.history = loadHistory();
+    this.lang = loadLang();
+  }
+
+  /** The note language. Arabic is the default; English is the second option. */
+  setLang(lang) {
+    this.lang = lang === "en" ? "en" : "ar";
+    saveLang(this.lang);
+    if (this.issue) this.digest = buildDigest(this.issue, this.lang);
+    return { ok: true, lang: this.lang, digest: this.digest };
   }
 
   /** Read the page state as plain JSON. */
@@ -16,6 +25,7 @@ export class App {
       hasIssue: Boolean(this.issue),
       issue: this.issue,
       digest: this.digest,
+      lang: this.lang,
       recentDigests: this.history.map((h) => ({ key: h.key, summary: h.summary, savedAt: h.savedAt })),
       note: "The page reads a Jira issue export pasted by the visitor. Nothing is sent anywhere to build the digest.",
     };
@@ -61,9 +71,28 @@ export class App {
     if (!this.issue) {
       return { ok: false, reason: "There is no issue on the page yet. Paste an export first." };
     }
-    this.digest = buildDigest(this.issue);
+    this.digest = buildDigest(this.issue, this.lang);
     this.history = remember(this.issue, this.digest, this.history);
     return { ok: true, digest: this.digest, saved: true };
+  }
+}
+
+const LANG_KEY = "handoff-digest-lang-v1";
+
+function loadLang() {
+  try {
+    const raw = typeof localStorage === "undefined" ? null : localStorage.getItem(LANG_KEY);
+    return raw === "en" ? "en" : "ar";
+  } catch {
+    return "ar";
+  }
+}
+
+function saveLang(lang) {
+  try {
+    if (typeof localStorage !== "undefined") localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    // The choice still holds for this page view.
   }
 }
 
@@ -92,47 +121,95 @@ function remember(issue, digest, history) {
 }
 
 function valueOf(field) {
-  if (!field) return "not recorded";
+  if (!field) return NOT_RECORDED;
   if (typeof field === "string") return field;
   if (typeof field.name === "string") return field.name;
   if (typeof field.displayName === "string") return field.displayName;
   return "not recorded";
 }
 
+const NOT_RECORDED = "not recorded";
+
+const WORDS = {
+  en: {
+    notRecorded: "not recorded",
+    someone: "someone",
+    noText: "no text",
+    handoff: "Handoff:",
+    status: "Status:",
+    assignee: "Assignee:",
+    priority: "Priority:",
+    updated: "Last updated:",
+    comments: (total, open) => `Comments: ${total} total, ${open} still open`,
+    openHeading: "What is still open:",
+    openNone: "- Nothing in the comments is still open. Check the description before closing.",
+    openMore: (n) => `- and ${n} more comments`,
+    nextHeading: "First thing the next person should do:",
+    nextNoStatus: "- The export has no status, so ask the reporter where this stands.",
+    nextOpen: (who) => `- Read the open comment from ${who} and answer it.`,
+    nextPlain: "- Re-read the description against the summary, then move it forward.",
+    labels: "Labels:",
+  },
+  ar: {
+    notRecorded: "مش مسجل",
+    someone: "حد",
+    noText: "من غير نص",
+    handoff: "تسليم:",
+    status: "الحالة:",
+    assignee: "المسؤول:",
+    priority: "الأولوية:",
+    updated: "آخر تحديث:",
+    comments: (total, open) => `التعليقات: ${total} إجمالًا، ${open} لسه مفتوح`,
+    openHeading: "اللي لسه مفتوح:",
+    openNone: "- مفيش تعليق لسه مفتوح. راجع الوصف قبل ما تقفل المهمة.",
+    openMore: (n) => `- و${n} تعليقات كمان`,
+    nextHeading: "أول حاجة يعملها اللي هيستلم المهمة:",
+    nextNoStatus: "- التصدير مش فيه حالة، فاسأل اللي بلّغ عن المشكلة هي واقفة فين.",
+    nextOpen: (who) => `- اقرأ تعليق ${who} اللي لسه مفتوح ورد عليه.`,
+    nextPlain: "- راجع الوصف على السُمري، وبعدين حرّك المهمة للخطوة اللي بعدها.",
+    labels: "اللابلز:",
+  },
+};
+
+function say(value, words) {
+  return value === NOT_RECORDED ? words.notRecorded : value;
+}
+
 /** Turn one issue into the handoff text. Pure: same input, same output. */
-export function buildDigest(issue) {
+export function buildDigest(issue, lang = "en") {
+  const words = WORDS[lang === "ar" ? "ar" : "en"];
   const lines = [];
-  lines.push(`Handoff: ${issue.key} - ${issue.summary}`);
-  lines.push(`Status: ${issue.status}`);
-  lines.push(`Assignee: ${issue.assignee}`);
-  lines.push(`Priority: ${issue.priority}`);
-  lines.push(`Last updated: ${issue.updated}`);
+  lines.push(`${words.handoff} ${issue.key} - ${issue.summary}`);
+  lines.push(`${words.status} ${say(issue.status, words)}`);
+  lines.push(`${words.assignee} ${say(issue.assignee, words)}`);
+  lines.push(`${words.priority} ${say(issue.priority, words)}`);
+  lines.push(`${words.updated} ${say(issue.updated, words)}`);
   const open = issue.comments.filter((c) => !/resolved|done|closed/i.test(String(c && c.body ? c.body : "")));
-  lines.push(`Comments: ${issue.comments.length} total, ${open.length} still open`);
+  lines.push(words.comments(issue.comments.length, open.length));
   lines.push("");
-  lines.push("What is still open:");
+  lines.push(words.openHeading);
   if (open.length === 0) {
-    lines.push("- Nothing in the comments is still open. Check the description before closing.");
+    lines.push(words.openNone);
   } else {
     open.slice(0, 5).forEach((c) => {
-      const author = c && c.author ? valueOf(c.author) : "someone";
-      const body = c && typeof c.body === "string" ? c.body.replace(/\s+/g, " ").slice(0, 140) : "no text";
+      const author = c && c.author ? say(valueOf(c.author), words) : words.someone;
+      const body = c && typeof c.body === "string" ? c.body.replace(/\s+/g, " ").slice(0, 140) : words.noText;
       lines.push(`- ${author}: ${body}`);
     });
-    if (open.length > 5) lines.push(`- and ${open.length - 5} more comments`);
+    if (open.length > 5) lines.push(words.openMore(open.length - 5));
   }
   lines.push("");
-  lines.push("First thing the next person should do:");
-  if (issue.status === "not recorded") {
-    lines.push("- The export has no status, so ask the reporter where this stands.");
+  lines.push(words.nextHeading);
+  if (issue.status === NOT_RECORDED) {
+    lines.push(words.nextNoStatus);
   } else if (open.length > 0) {
-    lines.push(`- Read the open comment from ${valueOf(open[0].author)} and answer it.`);
+    lines.push(words.nextOpen(say(valueOf(open[0].author), words)));
   } else {
-    lines.push("- Re-read the description against the summary, then move it forward.");
+    lines.push(words.nextPlain);
   }
   if (issue.labels.length) {
     lines.push("");
-    lines.push(`Labels: ${issue.labels.join(", ")}`);
+    lines.push(`${words.labels} ${issue.labels.join(", ")}`);
   }
   return lines.join("\n");
 }

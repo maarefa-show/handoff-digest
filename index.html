@@ -13,10 +13,12 @@
 <body>
   <header class="hero">
     <div class="hero-copy">
-      <p class="kicker" dir="rtl" lang="ar">الصق بيانات مهمة Jira ← تطلع نوتة تسليم</p>
+      <p class="kicker" dir="rtl" lang="ar">الصق بيانات مهمة Jira ← تطلع نوتة تسليم بالعربي</p>
       <h1>Handoff Digest</h1>
-      <p class="lede">Paste a Jira issue export. You get a handoff note: where it stands, what is still open, and the first thing the next person should do.</p>
-      <p class="hint">Everything runs in this page. Nothing you paste is uploaded anywhere.</p>
+      <p class="lede" dir="rtl" lang="ar">الصق تصدير مهمة Jira، وتطلع نوتة تسليم بالعربي: المهمة واقفة فين، إيه اللي لسه مفتوح، وأول حاجة يعملها اللي هيستلم.</p>
+      <p class="lede-en">Paste a Jira issue export and get a handoff note in Arabic, or in English with one click: where it stands, what is still open, and the first thing the next person should do.</p>
+      <p class="angle">Handoff notes for Arabic-speaking teams — no install, no admin, no permissions.</p>
+      <p class="hint" dir="rtl" lang="ar">كل حاجة بتحصل جوّه الصفحة. مفيش أي بيانات بتترفع لأي مكان.</p>
     </div>
     <figure class="hero-shot">
       <img src="assets/note-preview.png" width="1513" height="759" alt="A handoff note built from the example Jira issue OPS-12, showing status, assignee, open comments and the next step.">
@@ -26,6 +28,13 @@
 
   <main>
     <section class="panel" id="try">
+      <div class="panel-head">
+        <div class="lang-switch" role="group" aria-label="Note language">
+          <button id="lang-ar" class="lang" type="button" aria-pressed="true">عربي</button>
+          <button id="lang-en" class="lang" type="button" aria-pressed="false">English</button>
+        </div>
+        <span class="lang-note">لغة النوتة · Note language</span>
+      </div>
       <div class="actions">
         <button id="example-button" type="button">جرّب مثال · Try an example</button>
         <button id="digest-button" class="secondary" type="button" disabled>ابنِ النوتة · Build the note</button>
@@ -54,6 +63,28 @@
       <h2 id="why-heading">Why it is different</h2>
       <ul class="why-list">
         <li>
+          <h3 dir="rtl" lang="ar">مفيش حاجة بتطلع من الصفحة</h3>
+          <p dir="rtl" lang="ar">مفيش سيرفر ولا رفع ولا حساب. النوتة بتتبني في المتصفح من التصدير اللي بتلصقه، فمهمة داخلية ما بتسيبش جهازك.</p>
+          <p class="why-en">No server, no upload, no account.</p>
+        </li>
+        <li>
+          <h3 dir="rtl" lang="ar">نفس المدخل، نفس النوتة</h3>
+          <p dir="rtl" lang="ar">النوتة بتتبني بقواعد ثابتة من الحقول الموجودة. مفيش موديل بيكتبها، ومفيش تخمين: الحقل اللي مش موجود بيتكتب «مش مسجل».</p>
+          <p class="why-en">Fixed rules, no model, no guessing.</p>
+        </li>
+        <li>
+          <h3 dir="rtl" lang="ar">عربي واتجاه RTL من الأساس</h3>
+          <p dir="rtl" lang="ar">النوتة بتطلع بالعربي واتجاه من اليمين، وفي زرار للإنجليزي. مش محتاج تركيب ولا أدمن ولا صلاحيات، بس تصدير Jira اللي معاك.</p>
+          <p class="why-en">Arabic RTL by default. One export, nothing to install.</p>
+        </li>
+      </ul>
+      <p class="hint">The last five notes stay in this browser only. Clearing site data removes them.</p>
+    </section>
+
+    <section class="why" id="why" aria-labelledby="why-heading">
+      <h2 id="why-heading">Why it is different</h2>
+      <ul class="why-list">
+        <li>
           <h3>Nothing leaves the page</h3>
           <p>No server, no upload, no account. The note is assembled in your browser from the JSON you paste, so an internal issue never goes anywhere.</p>
         </li>
@@ -73,7 +104,7 @@
       <p class="section-lede">Left is the export you paste. Right is the note you get, word for word, from that export.</p>
       <div class="pair">
         <div class="pair-col">
-          <p class="pair-label">Paste: Jira issue export</p>
+          <p class="pair-label">اللي بتلصقه · Paste: Jira issue export</p>
           <pre class="snippet">{
   &quot;key&quot;: &quot;OPS-12&quot;,
   &quot;fields&quot;: {
@@ -93,21 +124,21 @@
 }</pre>
         </div>
         <div class="pair-col">
-          <p class="pair-label">Get: handoff note</p>
-          <pre class="snippet note">Handoff: OPS-12 - Upload fails for large files
-Status: In Progress
-Assignee: Sara
-Priority: High
-Last updated: 2026-12-09
-Comments: 2 total, 1 still open
+          <p class="pair-label">اللي بتاخده · Get: handoff note</p>
+          <pre class="snippet note" dir="rtl">تسليم: OPS-12 - Upload fails for large files
+الحالة: In Progress
+المسؤول: Sara
+الأولوية: High
+آخر تحديث: 2026-12-09
+التعليقات: 2 إجمالًا، 1 لسه مفتوح
 
-What is still open:
+اللي لسه مفتوح:
 - Omar: Reproduced on staging with a 2 GB file.
 
-First thing the next person should do:
-- Read the open comment from Omar and answer it.
+أول حاجة يعملها اللي هيستلم المهمة:
+- اقرأ تعليق Omar اللي لسه مفتوح ورد عليه.
 
-Labels: upload, support</pre>
+اللابلز: upload, support</pre>
         </div>
       </div>
     </section>
@@ -158,6 +189,27 @@ Labels: upload, support</pre>
     const output = document.querySelector("#digest-output");
     const card = document.querySelector("#result-card");
     const historyList = document.querySelector("#history-list");
+    const langAr = document.querySelector("#lang-ar");
+    const langEn = document.querySelector("#lang-en");
+
+    function isArabic() {
+      return App.page.getState().lang === "ar";
+    }
+
+    function noteTitle(kind) {
+      if (kind === "example") {
+        return isArabic() ? "نوتة مثال (بيانات تجريبية) · Example note" : "Example note · نوتة مثال (بيانات تجريبية)";
+      }
+      return isArabic() ? "نوتة التسليم · Handoff note" : "Handoff note · نوتة التسليم";
+    }
+
+    function syncLangButtons() {
+      const ar = isArabic();
+      langAr.setAttribute("aria-pressed", String(ar));
+      langEn.setAttribute("aria-pressed", String(!ar));
+      langAr.classList.toggle("active", ar);
+      langEn.classList.toggle("active", !ar);
+    }
 
     function renderHistory() {
       const items = App.page.getState().recentDigests;
@@ -182,6 +234,9 @@ Labels: upload, support</pre>
       const heading = card.querySelector(".result-title");
       if (heading) heading.textContent = title;
       output.textContent = note;
+      output.setAttribute("dir", isArabic() ? "rtl" : "ltr");
+      output.style.textAlign = isArabic() ? "right" : "left";
+      syncLangButtons();
       digestButton.disabled = false;
       exportButton.disabled = false;
       message.textContent = noteMessage;
@@ -194,7 +249,7 @@ Labels: upload, support</pre>
         message.textContent = result.reason;
         return;
       }
-      paint("Handoff note · نوتة التسليم", result.digest, "النوتة جاهزة ومحفوظة في المتصفح. · Note built and saved in this browser.");
+      paint(noteTitle("note"), result.digest, "النوتة جاهزة ومحفوظة في المتصفح. · Note built and saved in this browser.");
     }
 
     exampleButton.addEventListener("click", () => {
@@ -235,6 +290,21 @@ Labels: upload, support</pre>
       message.textContent = "اتحفظت كملف نصي. · Saved the note as a text file.";
     });
 
+    [langAr, langEn].forEach((button) => {
+      button.addEventListener("click", () => {
+        const lang = button === langAr ? "ar" : "en";
+        const result = App.page.setLang(lang);
+        syncLangButtons();
+        if (result.digest) {
+          output.textContent = result.digest;
+          output.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+          output.style.textAlign = lang === "ar" ? "right" : "left";
+          message.textContent = lang === "ar" ? "النوتة بالعربي. · The note is in Arabic." : "The note is in English. · النوتة بالإنجليزي.";
+        }
+      });
+    });
+
+    syncLangButtons();
     renderHistory();
 
     // Open on a real result: build the example note on first visit, labelled as sample data.
@@ -244,7 +314,7 @@ Labels: upload, support</pre>
         const result = App.page.formatDigest();
         if (result.ok) {
           paint(
-            "Example note · نوتة مثال (بيانات تجريبية)",
+            noteTitle("example"),
             result.digest,
             "دي نوتة مثال جاهزة من بيانات تجريبية. · This is a real note built from sample data. Press “Try an example” again or paste your own issue.",
           );
