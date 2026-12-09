@@ -26,7 +26,7 @@
       <p class="hint" data-i18n="hint">Everything runs in this page. Nothing you paste is uploaded anywhere.</p>
     </div>
     <figure class="hero-shot">
-      <img src="assets/note-preview-en.png" width="1884" height="868" alt="A handoff note built from the example Jira issue OPS-12: status, assignee, open comments and the next step.">
+      <img id="hero-note-image" src="assets/note-preview-en.png" width="1884" height="868" alt="A handoff note built from the example Jira issue OPS-12: status, assignee, open comments and the next step.">
       <figcaption data-i18n="heroCaption">A real note from the example issue below. The language follows the picker. Built in the browser, no sign-in.</figcaption>
     </figure>
   </header>
@@ -207,6 +207,14 @@ Labels: upload, support</pre>
       });
       const heading = card.querySelector(".result-title");
       if (heading && card.classList.contains("empty")) heading.textContent = dict.emptyTitle;
+      const heroImage = document.querySelector("#hero-note-image");
+      if (heroImage) {
+        const isArabic = lang === "ar";
+        heroImage.src = isArabic ? "assets/note-preview.png" : "assets/note-preview-en.png";
+        heroImage.alt = isArabic
+          ? "نوتة تسليم مبنية من تصدير مهمة Jira رقم OPS-12: الحالة، المسؤول، التعليقات المفتوحة، وأول خطوة."
+          : "A handoff note built from the example Jira issue OPS-12: status, assignee, open comments and the next step.";
+      }
     }
 
     function dict() {
