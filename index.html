@@ -115,6 +115,8 @@
         return;
       }
       card.classList.remove("empty");
+      const title = card.querySelector(".result-title");
+      if (title) title.textContent = "Handoff note · نوتة التسليم";
       output.textContent = result.digest;
       digestButton.disabled = false;
       exportButton.disabled = false;
