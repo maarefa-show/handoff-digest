@@ -7,6 +7,7 @@ export class App {
   constructor() {
     this.issue = null;
     this.digest = null;
+    this.history = loadHistory();
   }
 
   /** Read the page state as plain JSON. */
@@ -15,6 +16,7 @@ export class App {
       hasIssue: Boolean(this.issue),
       issue: this.issue,
       digest: this.digest,
+      recentDigests: this.history.map((h) => ({ key: h.key, summary: h.summary, savedAt: h.savedAt })),
       note: "The page reads a Jira issue export pasted by the visitor. Nothing is sent anywhere to build the digest.",
     };
   }
@@ -60,8 +62,33 @@ export class App {
       return { ok: false, reason: "There is no issue on the page yet. Paste an export first." };
     }
     this.digest = buildDigest(this.issue);
-    return { ok: true, digest: this.digest };
+    this.history = remember(this.issue, this.digest, this.history);
+    return { ok: true, digest: this.digest, saved: true };
   }
+}
+
+const HISTORY_KEY = "handoff-digest-history-v1";
+const HISTORY_LIMIT = 5;
+
+function loadHistory() {
+  try {
+    const raw = typeof localStorage === "undefined" ? null : localStorage.getItem(HISTORY_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.slice(0, HISTORY_LIMIT) : [];
+  } catch {
+    return [];
+  }
+}
+
+function remember(issue, digest, history) {
+  const entry = { key: issue.key, summary: issue.summary, digest, savedAt: new Date().toISOString() };
+  const next = [entry, ...history.filter((h) => !(h.key === entry.key && h.summary === entry.summary))].slice(0, HISTORY_LIMIT);
+  try {
+    if (typeof localStorage !== "undefined") localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+  } catch {
+    // A full or blocked storage keeps the note on the page; the history is a convenience only.
+  }
+  return next;
 }
 
 function valueOf(field) {
