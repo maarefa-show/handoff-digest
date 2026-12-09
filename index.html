@@ -205,6 +205,10 @@ Labels: upload, support</pre>
       if (heading && card.classList.contains("empty")) heading.textContent = dict.emptyTitle;
     }
 
+    function dict() {
+      return UI[App.page.getState().lang] || UI.en;
+    }
+
     function isArabic() {
       return App.page.getState().lang === "ar";
     }
@@ -228,7 +232,7 @@ Labels: upload, support</pre>
       if (!items.length) {
         const li = document.createElement("li");
         li.className = "hint";
-        li.textContent = "No notes saved yet.";
+        li.textContent = dict().historyEmpty;
         historyList.append(li);
         return;
       }
@@ -255,12 +259,20 @@ Labels: upload, support</pre>
     }
 
     function showDigest() {
+      const typed = input.value.trim();
+      if (typed) {
+        const loaded = App.page.setIssue(typed);
+        if (!loaded.ok) {
+          message.textContent = loaded.reason;
+          return;
+        }
+      }
       const result = App.page.formatDigest();
       if (!result.ok) {
         message.textContent = result.reason;
         return;
       }
-      paint(noteTitle("note"), result.digest, "النوتة جاهزة ومحفوظة في المتصفح. · Note built and saved in this browser.");
+      paint(noteTitle("note"), result.digest, dict().noteBuilt);
     }
 
     exampleButton.addEventListener("click", () => {
@@ -286,7 +298,7 @@ Labels: upload, support</pre>
     exportButton.addEventListener("click", () => {
       const state = App.page.getState();
       if (!state.digest) {
-        message.textContent = "Build the note first, then save it.";
+        message.textContent = dict().buildFirst;
         return;
       }
       const blob = new Blob([state.digest], { type: "text/plain;charset=utf-8" });
