@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "handoff_digest"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

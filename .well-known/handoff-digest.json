@@ -1,0 +1,18 @@
+{
+  "protocol": "handoff-digest-link/v1",
+  "exports": [
+    {
+      "network": "handoff_digest",
+      "front_man": "handoff_assistant",
+      "aliases": [
+        "handoff_digest",
+        "handoff_assistant"
+      ],
+      "url": "handoff_digest"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

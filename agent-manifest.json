@@ -1,0 +1,77 @@
+{
+  "brand": "Handoff Digest Assistant",
+  "networks": [
+    {
+      "name": "handoff_digest",
+      "front_man": "handoff_assistant",
+      "hocon": "./handoff_digest.network.json",
+      "description": "Ask about the Jira issue on the page and build a handoff note from it.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What does the issue on the page say is still open?",
+        "Build the handoff note for the issue on the page.",
+        "The issue on the page has no status recorded. What should the next person do?",
+        "Can you reopen the issue in Jira and assign it to Sara?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "handoff-digest-agent-mcp/v1",
+    "network": "handoff_digest",
+    "front_man": "handoff_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f6feb"
+  },
+  "linking": {
+    "protocol": "handoff-digest-link/v1",
+    "exports": [
+      {
+        "network": "handoff_digest",
+        "front_man": "handoff_assistant",
+        "aliases": [
+          "handoff_digest",
+          "handoff_assistant"
+        ],
+        "url": "handoff_digest"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "paste_issue",
+      "format_digest"
+    ]
+  }
+}

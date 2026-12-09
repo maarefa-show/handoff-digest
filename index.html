@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handoff Digest</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Handoff Digest</h1>
+    <p class="lede">Paste a Jira issue export and get a handoff note: where it stands, what is still open, and the first thing the next person should do.</p>
+    <p class="hint">Everything runs in this page. Nothing you paste is uploaded anywhere; the digest is computed by the page itself.</p>
+  </header>
+
+  <main>
+    <label for="issue-input">Jira issue export (JSON)</label>
+    <textarea id="issue-input" spellcheck="false" placeholder='{"key":"OPS-12","fields":{"summary":"Upload fails for large files","status":{"name":"In Progress"},"assignee":{"displayName":"Sara"},"priority":{"name":"High"},"updated":"2026-12-09","labels":["upload"],"comment":{"comments":[{"author":{"displayName":"Omar"},"body":"Reproduced on staging"}]}}}'></textarea>
+    <button id="paste-button" type="button">Put it on the page</button>
+    <button id="digest-button" class="secondary" type="button" disabled>Build the handoff note</button>
+    <p id="page-message" class="hint" role="status"></p>
+    <pre id="digest-output" aria-live="polite"></pre>
+  </main>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Handoff Digest</h2>
+    <p>Ask it to read the issue on the page and build the handoff note for you.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The note is built by this page, not by the model.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { App } from "./script.js";
+    const input = document.querySelector("#issue-input");
+    const pasteButton = document.querySelector("#paste-button");
+    const digestButton = document.querySelector("#digest-button");
+    const message = document.querySelector("#page-message");
+    const output = document.querySelector("#digest-output");
+
+    pasteButton.addEventListener("click", () => {
+      const result = App.page.setIssue(input.value);
+      if (!result.ok) {
+        message.textContent = result.reason;
+        return;
+      }
+      message.textContent = "Issue on the page. Build the handoff note when you are ready.";
+      digestButton.disabled = false;
+      output.textContent = "";
+    });
+
+    digestButton.addEventListener("click", () => {
+      const result = App.page.formatDigest();
+      if (!result.ok) {
+        message.textContent = result.reason;
+        return;
+      }
+      message.textContent = "Handoff note built.";
+      output.textContent = result.digest;
+    });
+  </script>
+</body>
+</html>
