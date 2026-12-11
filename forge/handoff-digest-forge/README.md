@@ -26,7 +26,18 @@ forge deploy -e production
 forge install --upgrade -e production --site <your-site> --product Jira
 ```
 
-Open any issue and click the Handoff Digest button in the issue view to add the panel.
+### Seeing the panel (important)
+
+Jira does not place an issue panel on an issue by itself. After installing the app:
+
+1. Open any issue.
+2. Open the apps menu in the issue view (the Handoff Digest icon in the issue actions, or the
+   more-actions **...** menu then **Apps**).
+3. Choose **Handoff Digest** to add it to this issue. The panel is added above the Activity
+   section.
+
+Jira administrators can also use **Show for all work items** in the panel menu so every issue
+gets the panel without a per-issue click.
 
 ## Note
 
