@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Handoff Digest - how it is built</title>
+<style>
+ html,body{margin:0;height:100%;background:#0b1c33;color:#fff;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;}
+ .wrap{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box;}
+ h1{font-size:52px;margin:0 0 34px;}
+ ul{font-size:26px;line-height:1.7;color:#cfe0f7;margin:0;padding-left:34px;max-width:1150px;}
+ b{color:#fff;}
+ .foot{margin-top:44px;font-size:24px;color:#9fb3d1;}
+</style></head>
+<body><div class="wrap">
+ <h1>How it is built</h1>
+ <ul>
+  <li>Atlassian Forge app, deployed to production, one <b>jira:issuePanel</b> module</li>
+  <li>Custom UI panel served by a Forge resolver on the <b>nodejs22</b> runtime</li>
+  <li>Reads the issue through the Jira REST API as the app: <b>read:jira-work</b>, <b>read:jira-user</b></li>
+  <li><b>No model writes the note</b>: the rules are deterministic and unit tested</li>
+  <li>Six languages, right to left included; the note copies or downloads as Markdown</li>
+ </ul>
+ <p class="foot">Installation link and source code: in the submission description.</p>
+</div></body></html>

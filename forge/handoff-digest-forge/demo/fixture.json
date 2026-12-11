@@ -1,0 +1,38 @@
+{
+  "key": "PLAT-33509",
+  "fields": {
+    "summary": "Salesforce service connector patch fails on retry",
+    "status": { "name": "In Progress", "statusCategory": { "key": "indeterminate", "name": "In Progress" } },
+    "assignee": { "displayName": "Alana Grant" },
+    "reporter": { "displayName": "Marco Reyes" },
+    "priority": { "name": "High" },
+    "duedate": "2026-12-09",
+    "labels": ["integration", "salesforce"],
+    "components": [{ "name": "Service Connectors" }],
+    "fixVersions": [{ "name": "Platform 24.12" }],
+    "created": "2026-11-28T09:12:00.000+0000",
+    "updated": "2026-12-08T16:40:00.000+0000",
+    "timeestimate": 14400,
+    "timespent": 7200,
+    "customfield_10016": 3,
+    "description": {
+      "type": "doc", "version": 1,
+      "content": [
+        { "type": "paragraph", "content": [ { "type": "text", "text": "When the Salesforce connector retries a failed patch call, the second attempt reuses a stale session and returns 401. Repro on the staging tenant." } ] }
+      ]
+    },
+    "subtasks": [
+      { "key": "PLAT-33510", "fields": { "summary": "Capture the 401 response from the staging tenant", "status": { "name": "Done", "statusCategory": { "key": "done" } } } },
+      { "key": "PLAT-33511", "fields": { "summary": "Refresh the session before a retry", "status": { "name": "In Progress", "statusCategory": { "key": "indeterminate" } } } },
+      { "key": "PLAT-33512", "fields": { "summary": "Add a regression test for the retry path", "status": { "name": "To Do", "statusCategory": { "key": "new" } } } }
+    ],
+    "issuelinks": [
+      { "type": { "name": "Blocks", "inward": "is blocked by", "outward": "blocks" },
+        "inwardIssue": { "key": "CX-10", "fields": { "summary": "Customer onboarding blocked on connector patch", "status": { "name": "In Progress", "statusCategory": { "key": "indeterminate" } } } } }
+    ],
+    "comment": { "comments": [
+      { "author": { "displayName": "Marco Reyes" }, "created": "2026-12-08T16:40:00.000+0000",
+        "body": { "type": "doc", "version": 1, "content": [ { "type": "paragraph", "content": [ { "type": "text", "text": "Staging repro is stable now, the token refresh lands in the next build." } ] } ] } }
+    ] }
+  }
+}

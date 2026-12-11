@@ -1,0 +1,18 @@
+{
+  "name": "handoff-digest-forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Handoff Digest for Jira - turns an issue into a documented handoff note",
+  "scripts": {
+    "build": "esbuild src/frontend/index.js --bundle --minify --outfile=static/app/main.js",
+    "test": "node test/run.js"
+  },
+  "dependencies": {
+    "@forge/api": "^4.0.0",
+    "@forge/bridge": "^4.0.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

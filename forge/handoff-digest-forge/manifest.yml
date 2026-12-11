@@ -1,0 +1,25 @@
+modules:
+  jira:issuePanel:
+    - key: handoff-digest-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      title: Handoff Digest
+      icon: static/app/icon.png
+      label: Handoff note
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: static/app
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/818cc34e-841c-462f-9450-dff806ad9eb1
